@@ -1,3 +1,7 @@
+const API_KEY = 'fcb02a8d95b252a999f1947d614d789d';
+const BASE_URL = 'https://api.themoviedb.org/3';
+
+
 async function obtenerPeliculas() {
   try {
     const respuesta = await fetch("http://localhost:3001/peliculas");
@@ -20,5 +24,15 @@ async function agregarPelicula(pelicula) {
     console.error("Error al agregar película:", error);
   }
 }
+async function obtenerPeliculasPopulares() {
+  try {
+    const response = await fetch(`${BASE_URL}/movie/popular?api_key=${API_KEY}&language=en-US&page=1`);
+    const data = await response.json();
+    return data.results || [];
+  } catch (error) {
+    console.error('Error fetching popular movies:', error);
+    return [];
+  }
+}
 
-export { obtenerPeliculas, agregarPelicula };
+export { obtenerPeliculas, agregarPelicula,obtenerPeliculasPopulares };

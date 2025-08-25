@@ -1,15 +1,14 @@
-import { obtenerPeliculas, agregarPelicula } from "../Services/servicioPelicula.js";
+import { obtenerPeliculas, agregarPelicula,obtenerPeliculasPopulares } from "../Services/servicioPelicula.js";
 
 const contenedor = document.getElementById("contenedorPeliculas");
 const btnAgregar = document.getElementById("btnAgregar");
-
-// Inputs del formulario
+const btnPopulares = document.getElementById('btnPopulares');
+const listaPeliculas = document.getElementById('listaPopulares');
 const inputTitulo = document.getElementById("titulo");
 const inputPoster = document.getElementById("poster");
 const inputGenero = document.getElementById("genero");
 const inputAnio = document.getElementById("anio");
 
-// Mostrar películas en tarjetas
 async function mostrarPeliculas() {
   contenedor.innerHTML = "Cargando...";
   const peliculas = await obtenerPeliculas();
@@ -28,7 +27,6 @@ async function mostrarPeliculas() {
   });
 }
 
-// Evento para agregar películas
 btnAgregar.addEventListener("click", async () => {
   const nuevaPelicula = {
     titulo: inputTitulo.value,
@@ -51,5 +49,39 @@ btnAgregar.addEventListener("click", async () => {
   mostrarPeliculas();
 });
 
-// Al cargar la página
+
+function mostrarPopulares(peliculas) {
+  listaPeliculas.innerHTML = '';
+
+  peliculas.forEach(peli => {
+    const tarjeta = document.createElement('div');
+    tarjeta.classList.add('tarjeta');
+
+    const titulo = peli.title;
+    const poster = peli.poster_path 
+      ? `https://image.tmdb.org/t/p/w500${peli.poster_path}` 
+      : '';
+    const anio = peli.release_date ? peli.release_date.slice(0, 4) : 'Desconocido';
+
+    tarjeta.innerHTML = `
+      <h3>${titulo}</h3>
+      ${poster ? `<img src="${poster}" alt="${titulo}">` : ''}
+      <p><b>Año:</b> ${anio}</p>
+    `;
+
+    listaPeliculas.appendChild(tarjeta);
+  });
+}
+
+btnPopulares.addEventListener('click', async () => {
+  btnPopulares.disabled = true;
+  btnPopulares.textContent = 'Loading...';
+
+  const peliculas = await obtenerPeliculasPopulares();
+  mostrarPopulares(peliculas);
+
+  btnPopulares.disabled = false;
+  btnPopulares.textContent = 'Show Popular Movies';
+});
+
 mostrarPeliculas();
