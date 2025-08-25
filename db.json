@@ -1,0 +1,18 @@
+{
+  "peliculas": [
+    {
+      "id": "70e6",
+      "titulo": "ice age",
+      "poster": "https://m.media-amazon.com/images/I/61znZODGy3L._UF894,1000_QL80_.jpg",
+      "genero": "comedia ",
+      "anio_lanzamiento": 2000
+    },
+    {
+      "id": "5735",
+      "titulo": "esta mamada",
+      "poster": "https://preview.redd.it/does-anybody-else-remember-these-weird-movie-parody-posters-v0-9qj45m8fkpi81.jpg?width=375&format=pjpg&auto=webp&s=eeb086575130d959e63e752e939462186d2b6e58",
+      "genero": "si ",
+      "anio_lanzamiento": 1990
+    }
+  ]
+}
