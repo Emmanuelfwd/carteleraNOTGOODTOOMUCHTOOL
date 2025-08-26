@@ -11,7 +11,7 @@ async function obtenerPeliculas() {
   }
 }
 
-// Agregar película
+/* Agregar película */
 async function agregarPelicula(pelicula) {
   try {
     const respuesta = await fetch("http://localhost:3001/peliculas", {
@@ -35,4 +35,18 @@ async function obtenerPeliculasPopulares() {
   }
 }
 
-export { obtenerPeliculas, agregarPelicula,obtenerPeliculasPopulares };
+async function deletePeli(id) {
+  try {
+    const response = await fetch(`http://localhost:3001/peliculas/${id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    if (!response.ok) throw new Error("No se pudo eliminar la película");
+    return await response.json();
+  } catch (error) {
+    console.error("Error al eliminar película:", error);
+    throw error;
+  }
+}
+
+export { obtenerPeliculas, agregarPelicula,obtenerPeliculasPopulares,deletePeli };

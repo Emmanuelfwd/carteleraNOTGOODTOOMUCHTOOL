@@ -1,4 +1,4 @@
-import { obtenerPeliculas, agregarPelicula,obtenerPeliculasPopulares } from "../Services/servicioPelicula.js";
+import { obtenerPeliculas, agregarPelicula,obtenerPeliculasPopulares,deletePeli } from "../Services/servicioPelicula.js";
 
 const contenedor = document.getElementById("contenedorPeliculas");
 const btnAgregar = document.getElementById("btnAgregar");
@@ -23,7 +23,19 @@ async function mostrarPeliculas() {
       <p><b>Género:</b> ${peli.genero}</p>
       <p><b>Año:</b> ${peli.anio_lanzamiento}</p>
     `;
+
+    const btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "Eliminar";
+    tarjeta.appendChild(btnEliminar)
     contenedor.appendChild(tarjeta);
+      btnEliminar.addEventListener("click", async function () {
+          try {
+            await deletePeli(peli.id); 
+            tarjeta.remove();            
+          } catch (error) {
+            console.error("Error al eliminar peli:", error);
+          }
+        });
   });
 }
 
@@ -68,9 +80,12 @@ function mostrarPopulares(peliculas) {
       ${poster ? `<img src="${poster}" alt="${titulo}">` : ''}
       <p><b>Año:</b> ${anio}</p>
     `;
-
     listaPeliculas.appendChild(tarjeta);
+  
+
   });
+
+
 }
 
 btnPopulares.addEventListener('click', async () => {
